@@ -105,6 +105,11 @@
   footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 14px; }
   footer .small { width: 28px; height: 28px; color: var(--tile); opacity: 0.85; }
   footer p { margin: 6px 0 0; }
+  /* The publisher's mark, as in the app (NatworkSignature): wide-set capitals between hairlines. */
+  .signature { margin-top: 36px; }
+  .natwork { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; }
+  .natwork i { width: 44px; height: 1px; background: var(--muted); opacity: 0.35; }
+  .natwork span { color: var(--text); font-size: 15px; font-weight: 600; letter-spacing: 5px; padding-left: 5px; }
 </style>
 </head>
 <body>
@@ -145,8 +150,6 @@
     <p class="tagline">Privacy policy</p>
     <div class="meta">
       <span class="pill"><i></i>Effective 12 Dec 2026</span>
-      <span>·</span>
-      <span>By Natwork</span>
     </div>
   </header>
 
@@ -257,7 +260,11 @@
       <rect width="200" height="200" rx="46" fill="currentColor" mask="url(#cut2)"/>
     </svg>
     <p><b style="color:var(--text)">Cash Flow</b> · Know your flow.</p>
-    <p>Made in India · © 2026 Natwork</p>
+    <div class="signature" aria-label="A product of Natwork. Made in India, copyright 2026">
+      <p>A product of</p>
+      <div class="natwork"><i></i><span>NATWORK</span><i></i></div>
+      <p>Made in India · © 2026</p>
+    </div>
   </footer>
 </main>
 <script>
