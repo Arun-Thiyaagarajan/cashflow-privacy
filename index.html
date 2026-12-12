@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy policy · Cash Flow</title>
 <meta name="description" content="Cash Flow collects nothing about you. Your money data never leaves your phone.">
-<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cmask id='m'%3E%3Crect width='200' height='200' fill='%23fff'/%3E%3Ccircle cx='100' cy='66' r='17'/%3E%3Cpath d='M56 128C70 106 88 106 100 128S130 150 144 128' fill='none' stroke='%23000' stroke-width='20' stroke-linecap='round'/%3E%3C/mask%3E%3Crect width='200' height='200' rx='46' fill='%2315171B' mask='url(%23m)'/%3E%3C/svg%3E">
 <!-- Self-contained on purpose: no fonts, scripts or images from anywhere else, so this page tracks nothing either. -->
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #F6F4EF;
+    --bg: #F4F2EE;
+    --halo: #ECE9E3;
+    --b1: #7A7E87; --b2: #33363D; --b3: #0E0F12;
     --card: #FFFFFF;
     --text: #15171B;
     --muted: #6B6F76;
@@ -24,12 +26,14 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0E0F12;
+      --bg: #121214;
+      --halo: #2C2C30;
+      --b1: #FFFFFF; --b2: #E9E4D9; --b3: #B8B0A1;
       --card: #17191D;
       --text: #F3F1EC;
       --muted: #9A9EA6;
       --line: rgba(255, 255, 255, 0.08);
-      --tile: #F3F1EC;
+      --tile: #F4F2ED;
       --gold: #E0BC45;
       --gold-soft: rgba(224, 188, 69, 0.12);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
@@ -44,18 +48,20 @@
     font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 680px; margin: 0 auto; padding: 56px 20px calc(48px + env(safe-area-inset-bottom)); }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 20px calc(48px + env(safe-area-inset-bottom)); }
 
   /* Hero */
   .hero { text-align: center; position: relative; }
-  .glow {
-    position: absolute; left: 50%; top: -40px; width: 360px; height: 260px; transform: translateX(-50%);
-    background: radial-gradient(closest-side, var(--gold-soft), transparent);
-    pointer-events: none; z-index: 0;
-  }
-  .mark { position: relative; z-index: 1; width: 96px; height: 96px; color: var(--tile); cursor: pointer;
-    filter: drop-shadow(0 10px 24px rgba(21, 23, 27, 0.18)); }
-  h1 { position: relative; margin: 20px 0 0; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+  /* The mark, as on the app's About screen (src/components/about/AboutPage.tsx, CashFlowMark.tsx). */
+  .markBox { position: relative; width: 160px; height: 160px; margin: 0 auto; display: grid; place-items: center; }
+  .halo { position: absolute; inset: 0; border-radius: 50%; background: var(--halo); transform: scale(0.92);
+    animation: halo 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+  @keyframes halo { to { transform: scale(1.08); } }
+  .markBtn { position: relative; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); -webkit-tap-highlight-color: transparent; }
+  .mark { display: block; width: 112px; height: 112px; color: var(--tile); }
+  @media (prefers-reduced-motion: reduce) { .halo { animation: none; transform: none; } }
+  h1 { position: relative; margin: 8px 0 0; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
   .tagline { margin: 4px 0 0; font-size: 19px; font-weight: 600; }
   .meta { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 16px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
   .pill {
@@ -104,30 +110,37 @@
 <body>
 <main>
   <header class="hero">
-    <div class="glow" aria-hidden="true"></div>
-    <!-- The Cash Flow mark (logo/svg/cashflow-icon.svg). The coin rolls along the wave once, as on the app's About screen. -->
-    <svg class="mark" id="mark" viewBox="0 0 200 200" role="img" aria-label="Cash Flow logo">
-      <defs>
-        <linearGradient id="face" x1="0.15" y1="0" x2="0.85" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity="0.16"/>
-          <stop offset="0.45" stop-color="#fff" stop-opacity="0"/>
-          <stop offset="1" stop-color="#000" stop-opacity="0.12"/>
-        </linearGradient>
-        <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
-          <rect width="200" height="200" fill="#fff"/>
-          <circle cx="100" cy="66" r="17" fill="#000">
-            <animateMotion id="roll" begin="indefinite" dur="1.5s" fill="freeze" calcMode="spline" keyPoints="0;1" keyTimes="0;1"
-              keySplines="0.65 0 0.35 1" path="M0 0Q-38 4-44 62C-30 40-12 40 0 62S30 84 44 62Q40 4 0 0"/>
-            <animate begin="roll.begin" dur="1.5s" attributeName="r" values="17;10;10;17" keyTimes="0;0.18;0.82;1" fill="freeze"/>
-          </circle>
-          <path d="M56 128C70 106 88 106 100 128S130 150 144 128" fill="none" stroke="#000" stroke-width="20" stroke-linecap="round"/>
-        </mask>
-      </defs>
-      <g mask="url(#cut)">
-        <rect width="200" height="200" rx="46" fill="currentColor"/>
-        <rect width="200" height="200" rx="46" fill="url(#face)"/>
-      </g>
-    </svg>
+    <!-- The Cash Flow mark (logo/svg/cashflow-icon.svg): a coin and a wave cut out of a rounded square.
+         On open, and on a tap, the coin rolls along the wave as a ball and comes home, as in the app. -->
+    <div class="markBox">
+      <div class="halo" aria-hidden="true"></div>
+      <button class="markBtn" id="markBtn" type="button" aria-label="Cash Flow logo. Plays the logo">
+        <svg class="mark" id="mark" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+              <rect width="200" height="200" fill="#fff"/>
+              <path d="M56 128C70 106 88 106 100 128S130 150 144 128" fill="none" stroke="#000" stroke-width="20" stroke-linecap="round"/>
+              <circle id="hole" cx="100" cy="66" r="17" fill="#000"/>
+            </mask>
+            <linearGradient id="ballFill" x1="0.2" y1="0.1" x2="0.85" y2="0.95">
+              <stop offset="0" style="stop-color: var(--b1)"/>
+              <stop offset="0.5" style="stop-color: var(--b2)"/>
+              <stop offset="1" style="stop-color: var(--b3)"/>
+            </linearGradient>
+            <clipPath id="ballClip"><circle r="17"/></clipPath>
+          </defs>
+          <rect width="200" height="200" rx="46" fill="currentColor" mask="url(#cut)"/>
+          <!-- The ball the coin becomes while it travels; drawn at the origin, moved by the script. -->
+          <g id="ball" opacity="0" transform="translate(100 66)">
+            <g clip-path="url(#ballClip)">
+              <circle r="17" fill="url(#ballFill)"/>
+              <ellipse cx="-4.76" cy="-7.14" rx="6.12" ry="5.1" fill="#fff" fill-opacity="0.55"/>
+            </g>
+            <circle r="17" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="0.75" vector-effect="non-scaling-stroke"/>
+          </g>
+        </svg>
+      </button>
+    </div>
     <h1>Cash Flow</h1>
     <p class="tagline">Privacy policy</p>
     <div class="meta">
@@ -248,19 +261,63 @@
   </footer>
 </main>
 <script>
-  // One roll on load, and again on tap; never when the reader asks for reduced motion.
+  // The coin's roll, step for step as src/components/CashFlowMark.tsx draws it:
+  // once as the page opens (after 350 ms) and on each tap; never with reduced motion.
   (function () {
-    var roll = document.getElementById('roll');
+    var ROLL_MS = 1500, COIN = { x: 100, y: 66 }, COIN_R = 17, WAVE_W = 20;
+    var SEG1 = [{ x: 56, y: 128 }, { x: 70, y: 106 }, { x: 88, y: 106 }, { x: 100, y: 128 }];
+    var SEG2 = [{ x: 100, y: 128 }, { x: 112, y: 150 }, { x: 130, y: 150 }, { x: 144, y: 128 }];
+    var hole = document.getElementById('hole'), ball = document.getElementById('ball');
+    var mark = document.getElementById('mark'), btn = document.getElementById('markBtn');
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!roll || !roll.beginElement || calm) return;
-    setTimeout(function () { roll.beginElement(); }, 500);
-    var busy = false;
-    document.getElementById('mark').addEventListener('click', function () {
-      if (busy) return;
-      busy = true;
-      roll.beginElement();
-      setTimeout(function () { busy = false; }, 1600);
-    });
+    if (!hole || !ball || !window.requestAnimationFrame) return;
+
+    // SMOOTH: cubic-bezier(0.65, 0, 0.35, 1), one ease in and out.
+    function bez(a, b, u) { var v = 1 - u; return 3 * v * v * u * a + 3 * v * u * u * b + u * u * u; }
+    function smooth(x) {
+      var lo = 0, hi = 1, u = x;
+      for (var i = 0; i < 24; i++) { u = (lo + hi) / 2; if (bez(0.65, 0.35, u) < x) lo = u; else hi = u; }
+      return bez(0, 1, u);
+    }
+    function cubic(s, u) {
+      var v = 1 - u;
+      return { x: v*v*v*s[0].x + 3*v*v*u*s[1].x + 3*v*u*u*s[2].x + u*u*u*s[3].x,
+               y: v*v*v*s[0].y + 3*v*v*u*s[1].y + 3*v*u*u*s[2].y + u*u*u*s[3].y };
+    }
+    function quad(a, c, b, u) { var v = 1 - u; return { x: v*v*a.x + 2*v*u*c.x + u*u*b.x, y: v*v*a.y + 2*v*u*c.y + u*u*b.y }; }
+    function coinAt(t) {
+      if (t < 0.18) return quad(COIN, { x: 62, y: 70 }, SEG1[0], t / 0.18);
+      if (t < 0.5) return cubic(SEG1, (t - 0.18) / 0.32);
+      if (t < 0.82) return cubic(SEG2, (t - 0.5) / 0.32);
+      return quad(SEG2[3], { x: 140, y: 70 }, COIN, (t - 0.82) / 0.18);
+    }
+    function lerp(x, xs, ys) {
+      for (var i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i-1] + (ys[i] - ys[i-1]) * (x - xs[i-1]) / (xs[i] - xs[i-1]);
+      return ys[ys.length - 1];
+    }
+    function draw(t) {
+      var p = coinAt(t), fit = WAVE_W / 2 / COIN_R;
+      var scale = t < 0.18 ? 1 - (1 - fit) * (t / 0.18) : t < 0.82 ? fit : fit + (1 - fit) * ((t - 0.82) / 0.18);
+      hole.setAttribute('cx', p.x); hole.setAttribute('cy', p.y); hole.setAttribute('r', COIN_R * scale);
+      ball.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ') scale(' + scale + ')');
+      ball.setAttribute('opacity', lerp(t, [0, 0.14, 0.86, 1], [0, 1, 1, 0]));
+      mark.style.transform = 'translateY(' + lerp(t, [0, 0.5, 1], [0, -4, 0]) + 'px)';
+    }
+    var running = false;
+    function play() {
+      if (calm || running) return;
+      running = true;
+      var start = null;
+      function frame(now) {
+        if (start === null) start = now;
+        var x = Math.min(1, (now - start) / ROLL_MS);
+        draw(smooth(x));
+        if (x < 1) requestAnimationFrame(frame); else running = false;
+      }
+      requestAnimationFrame(frame);
+    }
+    btn.addEventListener('click', play);
+    setTimeout(play, 350);
   })();
 </script>
 </body>
