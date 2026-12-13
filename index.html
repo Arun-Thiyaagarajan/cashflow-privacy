@@ -260,14 +260,20 @@
       <rect width="200" height="200" rx="46" fill="currentColor" mask="url(#cut2)"/>
     </svg>
     <p><b style="color:var(--text)">Cash Flow</b> · Know your flow.</p>
-    <div class="signature" aria-label="A product of Heartcraft. Made in India, copyright 2026">
+    <div class="signature" id="signature" aria-label="A product of Heartcraft. Made in India, copyright 2026">
       <p>A product of</p>
       <div class="publisher"><i></i><span>HEARTCRAFT</span><i></i></div>
-      <p>Made in India · © 2026</p>
+      <p>Made in India · © <span id="year">2026</span></p>
     </div>
   </footer>
 </main>
 <script>
+  // The year in the signature follows the calendar (2026 stays without scripts).
+  (function () {
+    var y = String(new Date().getFullYear()), el = document.getElementById('year'), sig = document.getElementById('signature');
+    if (el) el.textContent = y;
+    if (sig) sig.setAttribute('aria-label', 'A product of Heartcraft. Made in India, copyright ' + y);
+  })();
   // The coin's roll, step for step as src/components/CashFlowMark.tsx draws it:
   // once as the page opens (after 350 ms) and on each tap; never with reduced motion.
   (function () {
